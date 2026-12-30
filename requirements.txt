@@ -3,6 +3,6 @@ numpy
 pandas
 scikit-learn==1.6.1
 joblib
-tensorflow
-torch
+tensorflow-cpu
 pytorch-tabnet
+torch
