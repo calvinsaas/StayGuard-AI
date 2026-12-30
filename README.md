@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StayGuard AI
 Hotel Booking Cancellation Prediction Using MLP and TabNet.
 
@@ -8,3 +9,6 @@ Aplikasi prediksi pembatalan reservasi hotel berbasis data historis (`hotel_book
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
+=======
+# StayGuard-AI
+>>>>>>> 0edb166e3056386d3208f14d29dfd7ed9a48bbbc
