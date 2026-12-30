@@ -16,7 +16,7 @@ Pembatalan reservasi hotel berdampak langsung pada tingkat okupansi, perencanaan
 4. Mendokumentasikan perilaku sensitivitas fitur—khususnya pengaruh `deposit_type` (`Non Refund`)—agar interpretasi prediksi tetap transparan dan tidak disalahartikan sebagai valuasi finansial resmi.
 
 ### Sumber Dataset & Batasan
-- **Dataset:** `hotel_bookings.csv` (data tabular historis & anonim, target `is_canceled`; sumber rujukan: Kaggle / publikasi *Hotel Booking Demand*).
+- **Dataset:** `hotel_bookings.csv` (data tabular historis & anonim, target `is_canceled`; sumber rujukan: Kaggle / publikasi *Hotel Booking Demand* https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand ).
 - **Batasan:** Hasil prediksi bersifat probabilistik berdasarkan pola historis dan **bukan** penilaian resmi terhadap kualitas layanan, reputasi hotel, maupun valuasi investasi.
 
 ---
