@@ -2,7 +2,7 @@
 
 Aplikasi web berbasis Streamlit untuk memprediksi probabilitas pembatalan reservasi hotel (`is_canceled`) menggunakan pendekatan *deep learning* pada data tabular, dilengkapi evaluasi satu reservasi, pemrosesan *batch* CSV (maksimal 5.000 baris), katalog referensi properti, dan ringkasan metrik evaluasi.
 
----
+
 
 ## a. Deskripsi Proyek
 
@@ -19,7 +19,7 @@ Pembatalan reservasi hotel berdampak langsung pada tingkat okupansi, perencanaan
 - **Dataset:** `hotel_bookings.csv` (data tabular historis & anonim, target `is_canceled`; sumber rujukan: Kaggle / publikasi *Hotel Booking Demand* https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand ).
 - **Batasan:** Hasil prediksi bersifat probabilistik berdasarkan pola historis dan **bukan** penilaian resmi terhadap kualitas layanan, reputasi hotel, maupun valuasi investasi.
 
----
+
 
 ## b. Langkah-langkah Instalasi
 
@@ -30,10 +30,10 @@ Pembatalan reservasi hotel berdampak langsung pada tingkat okupansi, perencanaan
 
 ### Instalasi & Menjalankan Lokal
 1. *Clone* repositori:
-   ```bash
+
    git clone [https://github.com/calvinsaas/StayGuard-AI.git](https://github.com/calvinsaas/StayGuard-AI.git)
    cd StayGuard-AI
-<<<<<<< HEAD
+
 # StayGuard AI
 Hotel Booking Cancellation Prediction Using MLP and TabNet.
 
@@ -41,9 +41,7 @@ Hotel Booking Cancellation Prediction Using MLP and TabNet.
 Aplikasi prediksi pembatalan reservasi hotel berbasis data historis (`hotel_bookings.csv` dari Kaggle: `jessemostipak/hotel-booking-demand`). Kolom `reservation_status` dan `reservation_status_date` dihapus untuk mencegah data leakage.
 
 ## Instalasi & Menjalankan Lokal
-```bash
 pip install -r requirements.txt
 streamlit run app.py
-=======
+
 # StayGuard-AI
->>>>>>> 0edb166e3056386d3208f14d29dfd7ed9a48bbbc
