@@ -1315,7 +1315,7 @@ with tab_owner:
             c1, c2 = st.columns(2, vertical_alignment="bottom")
             with c1:
                 hotel = st.selectbox("Jenis Hotel", ["City Hotel", "Resort Hotel"], key="hotel")
-                adr = st.number_input("ADR (Rata-rata Tarif / Malam USD, dikonversi ke Rp)", step=1.0, key="adr")
+                adr = st.number_input("ADR (Rata2 Tarif / Malam USD, dikonversi ke Rp)", step=1.0, key="adr")
             with c2:
                 lead_time = st.number_input("Lead Time (Hari Sebelum Check-in)", step=1, key="lead_time")
                 deposit_type = st.selectbox("Skema Deposit", ["No Deposit", "Non Refund", "Refundable"], key="deposit_type")
