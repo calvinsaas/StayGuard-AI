@@ -855,25 +855,18 @@ st.markdown(
 )
 
 # CSS bertarget khusus tombol yang diawali marker .sg-action-btn (Pengunjung & Investor)
-# serta penurunan posisi tombol utama Pemilik agar sejajar dengan baris Skema Deposit.
 st.markdown(
     """
     <style>
-    [data-testid="stVerticalBlock"]:has(.sg-action-btn) [data-testid="stMarkdownContainer"] {
-      display: none;
-    }
-    [data-testid="stVerticalBlock"]:has(.sg-action-btn) button {
-      height: 44px !important;
-      min-height: 44px !important;
-      white-space: nowrap !important;
-      padding: 0 16px !important;
-      margin-top: 0 !important;
-    }
-    [data-testid="stVerticalBlock"]:has(.sg-owner-run-btn) [data-testid="stMarkdownContainer"] {
-      display: none;
-    }
-    [data-testid="stVerticalBlock"]:has(.sg-owner-run-btn) button {
-      margin-top: 66px !important;
+    div[data-testid="stVerticalBlock"]:has(> div > div > div > .sg-action-btn)
+        button[kind="secondary"],
+    div[data-testid="stVerticalBlock"]:has(> div > div > div > .sg-action-btn)
+        button[kind="primary"] {
+        height: 44px;
+        min-height: 44px;
+        white-space: nowrap;
+        padding-left: 16px;
+        padding-right: 16px;
     }
     </style>
     """,
@@ -1327,7 +1320,7 @@ with tab_owner:
                 """,
                 unsafe_allow_html=True,
             )
-            c1, c2 = st.columns(2, vertical_alignment="bottom")
+            c1, c2 = st.columns(2)
             with c1:
                 hotel = st.selectbox("Jenis Hotel", ["City Hotel", "Resort Hotel"], key="hotel")
                 adr = st.number_input("ADR (Rata-rata Tarif / Malam USD, dikonversi ke Rp)", step=1.0, key="adr")
@@ -1346,7 +1339,7 @@ with tab_owner:
                 """,
                 unsafe_allow_html=True,
             )
-            t1, t2, t3 = st.columns(3, vertical_alignment="bottom")
+            t1, t2, t3 = st.columns(3)
             with t1:
                 adults = st.number_input("Dewasa", step=1, key="adults")
                 total_of_special_requests = st.number_input("Permintaan Khusus", step=1, key="total_of_special_requests")
@@ -1380,7 +1373,6 @@ with tab_owner:
                 """,
                 unsafe_allow_html=True,
             )
-            st.markdown('<div class="sg-owner-run-btn"></div>', unsafe_allow_html=True)
             run_pred = st.button("Jalankan Prediksi Reservasi →", type="primary", use_container_width=True)
             if run_pred:
                 payload = {
