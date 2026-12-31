@@ -54,6 +54,7 @@ Pembatalan reservasi hotel berdampak langsung pada tingkat okupansi, perencanaan
    
 ## Struktur Berkas Utama
 StayGuard-AI/
+
 ├── app.py
 
 ├── requirements.txt
@@ -68,21 +69,21 @@ StayGuard-AI/
 
 ├── models/
 
-│   ├── mlp_model.keras
+│      ├── mlp_model.keras
 
-│   ├── preprocessor.pkl
+│      ├── preprocessor.pkl
 
-│   └── tabnet_model.zip
+│      └── tabnet_model.zip
 
 ├── notebooks/
 
-│   └── uap.ipynb
+│      └── uap.ipynb
 
 └── results/
 
-   ├── confusion_matrix.png
+      ├── confusion_matrix.png
    
-   └── model_comparison.csv
+      └── model_comparison.csv
 
 ### c. Deskripsi Model
 Prapemrosesan Data (models/preprocessor.pkl)
