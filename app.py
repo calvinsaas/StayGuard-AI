@@ -854,6 +854,25 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# CSS bertarget khusus tombol yang diawali marker .sg-action-btn (Pengunjung & Investor)
+st.markdown(
+    """
+    <style>
+    div[data-testid="stVerticalBlock"]:has(> div > div > div > .sg-action-btn)
+        button[kind="secondary"],
+    div[data-testid="stVerticalBlock"]:has(> div > div > div > .sg-action-btn)
+        button[kind="primary"] {
+        height: 44px;
+        min-height: 44px;
+        white-space: nowrap;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 def build_sample_hotels(count=50):
     rng = np.random.default_rng(42)
@@ -1595,9 +1614,23 @@ with tab_guest:
 
     render_scenic_strip()
 
-    g_sel, g_btn = st.columns([3.2, 1])
-    selected_hotel = g_sel.selectbox("Pilih Properti Referensi", list(SAMPLE_HOTELS.keys()), key="guest_select")
-    if g_btn.button("Cek Indikator Properti →", type="primary", use_container_width=True):
+    g_sel, g_btn = st.columns([2.8, 1.4], vertical_alignment="bottom")
+    with g_sel:
+        selected_hotel = st.selectbox(
+            "Pilih Properti Referensi",
+            list(SAMPLE_HOTELS.keys()),
+            key="visitor_asset_select",
+        )
+    with g_btn:
+        st.markdown('<div class="sg-action-btn"></div>', unsafe_allow_html=True)
+        clicked_guest = st.button(
+            "Cek Indikator",
+            type="primary",
+            use_container_width=True,
+            key="visitor_run_btn",
+        )
+
+    if clicked_guest:
         rows = []
         for name, props in SAMPLE_HOTELS.items():
             df_in = pd.DataFrame([build_default_row(props)])
@@ -1639,7 +1672,7 @@ with tab_guest:
             <div class="bento-card photo-banner suite-bg">
               <div class="bento-title">Pratinjau Katalog 50 Properti</div>
               <div style="font-size:13.5px;color:#e6fffb;max-width:700px;">
-                Pilih nama properti di atas lalu klik <strong>Cek Indikator Properti →</strong> untuk melihat peringkat stabilitas dan akumulasi risiko katalog dalam Rupiah.
+                Pilih nama properti di atas lalu klik <strong>Cek Indikator</strong> untuk melihat peringkat stabilitas dan akumulasi risiko katalog dalam Rupiah.
               </div>
             </div>
             """,
@@ -1688,9 +1721,23 @@ with tab_buyer:
 
     render_scenic_strip()
 
-    b_sel, b_btn = st.columns([3.2, 1])
-    buyer_hotel = b_sel.selectbox("Pilih Aset Target", list(SAMPLE_HOTELS.keys()), key="buyer_select")
-    if b_btn.button("Jalankan Skrining Aset →", type="primary", use_container_width=True):
+    b_sel, b_btn = st.columns([2.8, 1.4], vertical_alignment="bottom")
+    with b_sel:
+        buyer_hotel = st.selectbox(
+            "Pilih Aset Target",
+            list(SAMPLE_HOTELS.keys()),
+            key="investor_asset_select",
+        )
+    with b_btn:
+        st.markdown('<div class="sg-action-btn"></div>', unsafe_allow_html=True)
+        clicked_buyer = st.button(
+            "Jalankan Skrining",
+            type="primary",
+            use_container_width=True,
+            key="investor_run_btn",
+        )
+
+    if clicked_buyer:
         props = SAMPLE_HOTELS[buyer_hotel]
         df_in = pd.DataFrame([build_default_row(props)])
         p = float(predict_probability(df_in, preprocessor, mlp_model, tabnet_model, model_choice)[0])
