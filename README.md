@@ -105,7 +105,9 @@ Metrik evaluasi berikut dirangkum dari results/model_comparison.csv dan alur eks
 
 # Grafik & Artefak Evaluasi
    Confusion Matrix: results/confusion_matrix.png.
+   
    Tabel Metrik Mentah: results/model_comparison.csv.
+   
    Notebook Eksperimen: notebooks/uap.ipynb.
 
 # Ringkasan Analisis
