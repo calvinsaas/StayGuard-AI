@@ -6,7 +6,8 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import tensorflow as tf
-from pytorch_tabnet.tab_model import TabNetClassifierimport base64
+from pytorch_tabnet.tab_model import TabNetClassifier
+import base64
 import os
 from datetime import datetime
 import joblib
