@@ -838,7 +838,7 @@ st.markdown(
         display: none !important;
       }}
 
-      [data-testid="stExpander"] {{
+     [data-testid="stExpander"] {{
         background: rgba(7, 34, 42, 0.84) !important;
         border: 1px solid var(--border-subtle) !important;
         border-radius: 16px !important;
@@ -854,19 +854,24 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# CSS bertarget khusus tombol yang diawali marker .sg-action-btn (Pengunjung & Investor)
 st.markdown(
     """
     <style>
-    div[data-testid="stVerticalBlock"]:has(> div > div > div > .sg-action-btn)
-        button[kind="secondary"],
-    div[data-testid="stVerticalBlock"]:has(> div > div > div > .sg-action-btn)
-        button[kind="primary"] {
-        height: 44px;
-        min-height: 44px;
-        white-space: nowrap;
-        padding-left: 16px;
-        padding-right: 16px;
+    /* Pengunjung & Investor: samakan tinggi & cegah teks terpotong */
+    [data-testid="stVerticalBlock"]:has(.sg-action-btn) button {
+      height: 44px !important;
+      min-height: 44px !important;
+      white-space: nowrap !important;
+      padding: 0 16px !important;
+      margin-top: 0 !important;
+    }
+    [data-testid="stVerticalBlock"]:has(.sg-action-btn) [data-testid="stMarkdownContainer"] {
+      display: none;
+    }
+
+    /* Pemilik: spacer penurun tombol Jalankan Prediksi Reservasi */
+    .sg-owner-drop {
+      height: 28px;
     }
     </style>
     """,
@@ -1320,7 +1325,7 @@ with tab_owner:
                 """,
                 unsafe_allow_html=True,
             )
-            c1, c2 = st.columns(2)
+            c1, c2 = st.columns(2, vertical_alignment="bottom")
             with c1:
                 hotel = st.selectbox("Jenis Hotel", ["City Hotel", "Resort Hotel"], key="hotel")
                 adr = st.number_input("ADR (Rata-rata Tarif / Malam USD, dikonversi ke Rp)", step=1.0, key="adr")
@@ -1339,7 +1344,7 @@ with tab_owner:
                 """,
                 unsafe_allow_html=True,
             )
-            t1, t2, t3 = st.columns(3)
+            t1, t2, t3 = st.columns(3, vertical_alignment="bottom")
             with t1:
                 adults = st.number_input("Dewasa", step=1, key="adults")
                 total_of_special_requests = st.number_input("Permintaan Khusus", step=1, key="total_of_special_requests")
@@ -1373,6 +1378,7 @@ with tab_owner:
                 """,
                 unsafe_allow_html=True,
             )
+            st.markdown('<div class="sg-owner-drop"></div>', unsafe_allow_html=True)
             run_pred = st.button("Jalankan Prediksi Reservasi →", type="primary", use_container_width=True)
             if run_pred:
                 payload = {
