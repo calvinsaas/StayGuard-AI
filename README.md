@@ -34,3 +34,77 @@ Pembatalan reservasi hotel berdampak langsung pada tingkat okupansi, perencanaan
    git clone [https://github.com/calvinsaas/StayGuard-AI.git](https://github.com/calvinsaas/StayGuard-AI.git)
    cd StayGuard-AI
 
+2. Buat dan aktifkan virtual environment (opsional, disarankan):
+   python -m venv .venv
+
+   Windows (CMD / PowerShell):
+   .venv\Scripts\activate
+
+   Linux / macOS:
+   source .venv/bin/activate
+
+3. Instal dependensi:
+   pip install --upgrade pip
+   pip install -r requirements.txt
+
+4. Jalankan aplikasi Streamlit:
+   streamlit run app.py
+
+5. Buka alamat lokal yang tampil di terminal (umumnya http://localhost:8501).
+   
+## Struktur Berkas Utama
+StayGuard-AI/
+├── app.py
+├── requirements.txt
+├── runtime.txt
+├── README.md
+├── LICENSE
+├── .gitignore
+├── models/
+│   ├── mlp_model.keras
+│   ├── preprocessor.pkl
+│   └── tabnet_model.zip
+├── notebooks/
+│   └── uap.ipynb
+└── results/
+    ├── confusion_matrix.png
+    └── model_comparison.csv
+
+### c. Deskripsi Model
+Prapemrosesan Data (models/preprocessor.pkl)
+   Menyelaraskan kolom input sesuai feature_names_in_ yang dipakai saat training.
+   Melakukan validasi tipe data dan penanganan nilai kosong / baris tidak valid pada mode batch CSV (batas 5.000 baris untuk menjaga batas RAM dan latensi).
+   Menyediakan pemeriksaan rentang wajar (OOD) untuk fitur numerik utama seperti lead_time, adr, jumlah tamu, dan riwayat pembatalan.
+   
+# Arsitektur & Analisis Kinerja Model
+1. MLP (models/mlp_model.keras — Feedforward Neural Network)
+   Model utama/rekomendasi di aplikasi.
+   Memberikan keseimbangan terbaik antara deteksi kasus pembatalan (recall 85,73%), diskriminasi kelas (ROC-AUC 0,9477), dan efisiensi waktu proses (~63,21 detik pada log evaluasi).
+
+2. TabNet (models/tabnet_model.zip — Attention-Based Tabular Network)
+   Model pembanding berbasis mekanisme atensi sekuensial untuk fitur tabular.
+   Mencapai precision sedikit lebih tinggi (82,98%), namun recall lebih rendah (79,86%) dan waktu proses lebih panjang (~175,68 detik).
+
+#Catatan Sensitivitas Fitur (deposit_type)
+
+Pada hotel_bookings.csv, deposit_type—terutama Non Refund—memiliki korelasi historis yang kuat terhadap is_canceled. Oleh karena itu, perubahan skema deposit (Non Refund, No Deposit, Refundable) dapat menggeser probabilitas prediksi secara drastis meskipun lead_time pendek atau adr berada di kisaran wajar.
+
+### d. Hasil dan Analisis
+Metrik evaluasi berikut dirangkum dari results/model_comparison.csv dan alur eksperimen pada notebooks/uap.ipynb:
+
+Model	   Accuracy   Precision	  recall   F1-Score   ROC-AUC   Durasi (detik)
+MLP   	0.8691     0.8028      0.8573   0.8291     0.9477   63.21
+TabNet   0.8647     0.8298      0.7986   0.8139     0.9399   175.68
+
+# Grafik & Artefak Evaluasi
+   Confusion Matrix: results/confusion_matrix.png.
+   Tabel Metrik Mentah: results/model_comparison.csv.
+   Notebook Eksperimen: notebooks/uap.ipynb.
+
+# Ringkasan Analisis
+   Pemilihan model aktif: MLP dipilih sebagai rekomendasi utama karena unggul pada accuracy (+0,44 poin persentase), recall (+5,87 poin persentase), F1-score (+0,0152), dan ROC-AUC (+0,0078) dengan durasi lebih singkat.
+I   mplikasi operasional: Jika prioritas utama adalah meminimalkan false negative (reservasi batal yang terlewat terdeteksi), MLP lebih sesuai; bila fokus audit lebih ketat pada ketepatan alarm (false positive rendah), TabNet dapat dijadikan pembanding.
+
+### e. Tautan Demo Langsung
+   Aplikasi Web (Streamlit Community Cloud): https://stayguard-ai-ummclvn128.streamlit.app
+   Repositori Sumber (GitHub): https://github.com/calvinsaas/StayGuard-AI
