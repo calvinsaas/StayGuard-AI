@@ -69,21 +69,21 @@ StayGuard-AI/
 
       ├── models/
 
-      │      ├── mlp_model.keras
+      │   ├── mlp_model.keras
 
-      │      ├── preprocessor.pkl
+      │   ├── preprocessor.pkl
 
-      │      └── tabnet_model.zip
+      │   └── tabnet_model.zip
 
       ├── notebooks/
 
-      │      └── uap.ipynb
+      │   └── uap.ipynb
 
       └── results/
 
-      ├── confusion_matrix.png
+         ├── confusion_matrix.png
    
-      └── model_comparison.csv
+         └── model_comparison.csv
 
 ### c. Deskripsi Model
 Prapemrosesan Data (models/preprocessor.pkl)
@@ -112,11 +112,11 @@ Pada hotel_bookings.csv, deposit_type—terutama Non Refund—memiliki korelasi 
 ### d. Hasil dan Analisis
 Metrik evaluasi berikut dirangkum dari results/model_comparison.csv dan alur eksperimen pada notebooks/uap.ipynb:
 
-Model	   Accuracy   Precision	  recall   F1-Score   ROC-AUC   Durasi (detik)
+      Model	   Accuracy   Precision	  recall   F1-Score   ROC-AUC   Durasi (detik)
 
-MLP   	0.8691     0.8028      0.8573   0.8291     0.9477   63.21
+      MLP   	0.8691     0.8028      0.8573   0.8291     0.9477   63.21
 
-TabNet   0.8647     0.8298      0.7986   0.8139     0.9399   175.68
+      TabNet   0.8647     0.8298      0.7986   0.8139     0.9399   175.68
 
 # Grafik & Artefak Evaluasi
    Confusion Matrix: results/confusion_matrix.png.
