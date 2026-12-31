@@ -857,19 +857,6 @@ st.markdown(
 st.markdown(
     """
     <style>
-    /* Pengunjung & Investor: samakan tinggi & cegah teks terpotong */
-    [data-testid="stVerticalBlock"]:has(.sg-action-btn) button {
-      height: 44px !important;
-      min-height: 44px !important;
-      white-space: nowrap !important;
-      padding: 0 16px !important;
-      margin-top: 0 !important;
-    }
-    [data-testid="stVerticalBlock"]:has(.sg-action-btn) [data-testid="stMarkdownContainer"] {
-      display: none;
-    }
-
-    /* Pemilik: spacer penurun tombol Jalankan Prediksi Reservasi */
     .sg-owner-drop {
       height: 28px;
     }
