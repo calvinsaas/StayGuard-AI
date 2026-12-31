@@ -55,31 +55,31 @@ Pembatalan reservasi hotel berdampak langsung pada tingkat okupansi, perencanaan
 ## Struktur Berkas Utama
 StayGuard-AI/
 
-├── app.py
+      ├── app.py
 
-├── requirements.txt
+      ├── requirements.txt
 
-├── runtime.txt
+      ├── runtime.txt
 
-├── README.md
+      ├── README.md
 
-├── LICENSE
+      ├── LICENSE
 
-├── .gitignore
+      ├── .gitignore
 
-├── models/
+      ├── models/
 
-│      ├── mlp_model.keras
+      │      ├── mlp_model.keras
 
-│      ├── preprocessor.pkl
+      │      ├── preprocessor.pkl
 
-│      └── tabnet_model.zip
+      │      └── tabnet_model.zip
 
-├── notebooks/
+      ├── notebooks/
 
-│      └── uap.ipynb
+      │      └── uap.ipynb
 
-└── results/
+      └── results/
 
       ├── confusion_matrix.png
    
