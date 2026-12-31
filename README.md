@@ -67,22 +67,27 @@ StayGuard-AI/
 ├── notebooks/
 │   └── uap.ipynb
 └── results/
-    ├── confusion_matrix.png
-    └── model_comparison.csv
+   ├── confusion_matrix.png
+   └── model_comparison.csv
 
 ### c. Deskripsi Model
 Prapemrosesan Data (models/preprocessor.pkl)
+
    Menyelaraskan kolom input sesuai feature_names_in_ yang dipakai saat training.
+
    Melakukan validasi tipe data dan penanganan nilai kosong / baris tidak valid pada mode batch CSV (batas 5.000 baris untuk menjaga batas RAM dan latensi).
+   
    Menyediakan pemeriksaan rentang wajar (OOD) untuk fitur numerik utama seperti lead_time, adr, jumlah tamu, dan riwayat pembatalan.
    
 # Arsitektur & Analisis Kinerja Model
 1. MLP (models/mlp_model.keras — Feedforward Neural Network)
    Model utama/rekomendasi di aplikasi.
+
    Memberikan keseimbangan terbaik antara deteksi kasus pembatalan (recall 85,73%), diskriminasi kelas (ROC-AUC 0,9477), dan efisiensi waktu proses (~63,21 detik pada log evaluasi).
 
 2. TabNet (models/tabnet_model.zip — Attention-Based Tabular Network)
    Model pembanding berbasis mekanisme atensi sekuensial untuk fitur tabular.
+
    Mencapai precision sedikit lebih tinggi (82,98%), namun recall lebih rendah (79,86%) dan waktu proses lebih panjang (~175,68 detik).
 
 #Catatan Sensitivitas Fitur (deposit_type)
@@ -102,8 +107,8 @@ TabNet   0.8647     0.8298      0.7986   0.8139     0.9399   175.68
    Notebook Eksperimen: notebooks/uap.ipynb.
 
 # Ringkasan Analisis
-   Pemilihan model aktif: MLP dipilih sebagai rekomendasi utama karena unggul pada accuracy (+0,44 poin persentase), recall (+5,87 poin persentase), F1-score (+0,0152), dan ROC-AUC (+0,0078) dengan durasi lebih singkat.
-I   mplikasi operasional: Jika prioritas utama adalah meminimalkan false negative (reservasi batal yang terlewat terdeteksi), MLP lebih sesuai; bila fokus audit lebih ketat pada ketepatan alarm (false positive rendah), TabNet dapat dijadikan pembanding.
+   Pemilihan model aktif: MLP dipilih sebagai rekomendasi utama karena unggul pada accuracy (+0,44 poin persentase), recall (+5,87 poin persentase), F1-score (+0,0152), dan ROC-AUC (+0,0078) dengan durasi lebih singkat. 
+   mplikasi operasional: Jika prioritas utama adalah meminimalkan false negative (reservasi batal yang terlewat terdeteksi), MLP lebih sesuai; bila fokus audit lebih ketat pada ketepatan alarm (false positive rendah), TabNet dapat dijadikan pembanding.
 
 ### e. Tautan Demo Langsung
    Aplikasi Web (Streamlit Community Cloud): https://stayguard-ai-ummclvn128.streamlit.app
